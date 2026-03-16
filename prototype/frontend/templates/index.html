@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lineage Prototype</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://unpkg.com/cytoscape@3.31.2/dist/cytoscape.min.js"></script>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel controls">
+        <h1>Data Lineage Prototype</h1>
+        <p>Interactive lineage from synthetic warehouse mappings.</p>
+        <label for="search">Search node</label>
+        <input id="search" type="text" placeholder="mart_exec_dashboard" />
+        <label for="depth">Depth</label>
+        <input id="depth" type="range" min="1" max="5" value="3" />
+        <div id="depth-value">Depth: 3</div>
+        <button id="reset">Reset</button>
+        <article id="details">
+          <h2>Selection</h2>
+          <pre id="details-content">Click a node to inspect lineage.</pre>
+        </article>
+      </section>
+      <section class="panel graph-wrap">
+        <div id="graph"></div>
+      </section>
+    </main>
+    <script id="lineage-data" type="application/json">{{ graph | tojson }}</script>
+    <script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+  </body>
+</html>
